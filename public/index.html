@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-05">
+<title>Högkulturerna – bygg världens första stadsfolk</title>
+<meta name="description" content="15 uppdrag om framväxten av högkulturer – Egypten, Mesopotamien, Indusdalen, Kina och Grekland – och antikens arv i vår tid. Historia åk 7–9.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root {
+  --papper: #F7F2E6; --kort: #FBF7EF; --svar: #FFFDF7;
+  --ink: #2C2A26; --sub: #6E6758; --rad: #E7DFC8;
+  --blå: #3A5570; --nile: #4A7BA6; --sten: #B39F78; --gold: #E8B94A;
+  --fel: #C9453D; --border: rgba(44,42,38,.16);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--papper); color: var(--ink);
+  font: 17px/1.45 system-ui, -apple-system, sans-serif;
+  display: flex; flex-direction: column;
+  overflow: hidden; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+}
+[hidden] { display: none !important; }
+button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+
+#startskarm {
+  position: fixed; inset: 0; z-index: 40; background: var(--papper);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px calc(16px + env(safe-area-inset-right)) 24px calc(96px + env(safe-area-inset-left));
+}
+.startinre { max-width: 680px; text-align: center; }
+#startkotte svg { width: 96px; height: 96px; }
+.startinre h1 { font-size: 27px; font-weight: 770; margin: 6px 0 10px; }
+.startsub { color: var(--sub); font-size: 16.5px; margin: 0 0 20px; }
+.knapp {
+  min-height: 44px; padding: 13px 36px; border-radius: 12px;
+  background: var(--blå); color: #fff; font-size: 18px; font-weight: 700;
+  border: 2px solid rgba(0,0,0,.22); box-shadow: 0 2px 0 rgba(44,42,38,.25);
+}
+.knapp:active { transform: translateY(2px); box-shadow: none; }
+.saml { margin-top: 14px; display: flex; gap: 7px; justify-content: center; color: var(--sub); font-size: 14px; }
+.lgr22 { margin: 26px 0 0; font-size: 12.5px; color: #9C9378; line-height: 1.55; }
+.larare {
+  margin: 22px 0 0; padding: 14px 16px; text-align: left;
+  background: var(--kort); border: 2px solid var(--rad); border-radius: 12px;
+  font-size: 13.5px; color: var(--sub); line-height: 1.55;
+}
+.larare h2 { font-size: 15px; color: var(--ink); margin: 0 0 6px; }
+.larare p { margin: 0 0 8px; }
+.larare p:last-child { margin: 0; }
+.version { margin: 14px 0 0; font-size: 12px; color: #A79D82; }
+
+#hud {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px 8px calc(92px + env(safe-area-inset-left));
+}
+#nivaKnapp {
+  min-height: 44px; background: #EFE7D2; border: 2px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 14.5px;
+  max-width: 56%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#stjarn {
+  display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px;
+  background: #FFF8E1; border: 2px solid #EAD9A8; border-radius: 999px;
+  padding: 8px 14px; color: #B07A16;
+}
+#ljud { min-width: 44px; min-height: 44px; background: transparent; border: 0; font-size: 22px; }
+
+#spel { flex: 1; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 0 12px 10px; min-height: 0; }
+#scen { grid-column: 1; grid-row: 1; position: relative; overflow: hidden; border: 3px solid var(--border); border-radius: 16px; background: #fff; min-height: 0; }
+#duk { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tra { grid-column: 2; grid-row: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 3px solid var(--border); border-radius: 16px; background: var(--kort); min-height: 0; }
+#kotte svg { width: 64px; height: 64px; flex-shrink: 0; }
+#fragText { margin: 2px 0 8px; font-weight: 620; font-size: 17.5px; }
+#svarText { margin: 0; color: var(--sub); font-size: 15px; min-height: 22px; }
+#svarText.ratt { color: #2E7D32; font-weight: 700; }
+.prickar { display: flex; gap: 7px; margin-top: 12px; }
+.prickar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rad); }
+.prickar i.nu { background: var(--blå); }
+.prickar i.gjord { background: var(--gold); }
+
+.svarrad { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 10px; }
+.svar {
+  flex: 1; min-height: 54px; padding: 10px 8px;
+  background: var(--svar); border: 3px solid var(--border); border-radius: 14px;
+  font-weight: 700; font-size: 16.5px; color: var(--ink);
+}
+.svar:active { transform: scale(.98); }
+.svar.ratt { background: #EAF6E6; border-color: #2E7D32; }
+.svar.felval { background: #FBEDEC; border-color: var(--fel); animation: rista .45s; }
+.svar.pulse { border-color: var(--gold); background: #FFF8E1; animation: pulsa 1s infinite 3; }
+
+@keyframes pulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(232,185,74,.7); } 50% { box-shadow: 0 0 0 12px rgba(232,185,74,0); } }
+@keyframes rista { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes hopp { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+#kotte.hopp svg { animation: hopp .6s ease 2; }
+
+#ruta { position: fixed; inset: 0; z-index: 50; background: var(--papper); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.rutainre { max-width: 480px; text-align: center; }
+#rutaKotte svg { width: 100px; height: 100px; }
+.rutainre h2 { font-size: 24px; font-weight: 770; margin: 8px 0; }
+.siffra { color: var(--sub); font-size: 17px; margin: 0 0 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #kotte.hopp svg, .svar.pulse, .svar.felval { animation: none; }
+}
+@media (max-width: 700px) {
+  #spel { grid-template-columns: 1fr; grid-template-rows: 44vh auto auto; }
+  #scen { grid-column: 1; grid-row: 1; min-height: 200px; }
+  #tra { grid-column: 1; grid-row: 2; }
+  .svarrad { grid-column: 1; grid-row: 3; }
+  .svar { font-size: 15px; }
+}
+@media (min-width: 700px) and (max-height: 520px) {
+  #nivaKnapp { padding: 4px 10px; font-size: 13px; }
+  #fragText { font-size: 15px; }
+  .svar { min-height: 46px; }
+}
+</style>
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Högkulturerna</h1>
+    <p class="startsub">Res genom världens första högkulturer – Egypten, Mesopotamien, Indusdalen, Kina och Grekland – och upptäck vad antiken gav oss.</p>
+    <button id="spela" class="knapp">Spela</button>
+    <div class="saml"><span aria-hidden="true">⭐</span><span>Samla 15 stjärnor</span></div>
+    <p class="lgr22">Lgr22 HI.7-9.1.1 – ”Framväxten av högkulturer i olika delar av världen, till exempel i Afrika, Amerika och Asien. Antiken, dess utmärkande drag som epok och dess betydelse för vår egen tid.”, historia åk 7–9. Underlättar: strukturera, jämföra, minnas.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, historia åk 7–9:</strong> ”Framväxten av högkulturer i olika delar av världen, till exempel i Afrika, Amerika och Asien. Antiken, dess utmärkande drag som epok och dess betydelse för vår egen tid.” (HI.7-9.1.1)</p>
+      <p>Appen tränar just den punkten: femton uppgifter i tre nivåer. Nivå 1 kopplar ett ritat föremål till rätt kultur (Gizas pyramider, zigguraten, Mohenjo-daro, terrakottaarmén, Partenon). Nivå 2 går på vad som utmärker en högkultur – städer, skrift, organiserad styrning, yrkesfördelning, Nilen som näringsbas. Nivå 3 handlar om antikens arv i dag: demokratin från Aten, romersk rätt och akvedukter, papperet från Handynastin, månadsnamnen ur den julianska kalendern och de olympiska spelen från 776 f.Kr., återupptagna 1896.</p>
+      <p>Fakta är stamuppgifter om forntidens högkulturer och antiken, kontrollerade mot Nationalencyklopedins uppslagsord (Egypten, Mesopotamien, Mohenjo-daro, Qin Shihuangdi, olympiska spelen) och Skolverket, Lgr22. Frågor, ledtrådar och facit läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Röst: OmniVoice (k2-fsa, CC BY-NC). Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-05</p>
+  </div>
+</div>
+<div id="hud" hidden>
+  <button id="nivaKnapp">Nivå 1</button>
+  <div id="stjarn" aria-label="Antal stjärnor"><span aria-hidden="true">★</span><b id="stjarnText">0</b></div>
+  <button id="ljud" aria-pressed="true" aria-label="Stäng av ljudet">🔊</button>
+</div>
+<main id="spel" hidden>
+  <section id="scen" class="kort"><canvas id="duk" aria-label="Teckning från uppgiften"></canvas></section>
+  <section id="tra" class="kort">
+    <div id="kotte" aria-hidden="true"></div>
+    <div id="vapen" class="kort-v">
+      <p id="fragText">–</p>
+      <p id="svarText" aria-live="polite"></p>
+      <div id="prickar" class="prickar" aria-label="Fråga 1 av 5"></div>
+    </div>
+  </section>
+  <div id="svar" class="svarrad"></div>
+</main>
+<div id="ruta" hidden>
+  <div class="rutainre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <h2 id="rutaText">–</h2>
+    <p id="rutaSiffra" class="siffra">–</p>
+    <button id="rutaKnapp" class="knapp">▶</button>
+  </div>
+</div>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Högkulturerna">
+  <rect width="512" height="512" rx="112" fill="#3A5570"/>
+  <circle cx="356" cy="150" r="58" fill="#E8B94A"/>
+  <path d="M96 392 L256 150 L416 392 Z" fill="#EAD9A8"/>
+  <path d="M256 150 L416 392 L256 392 Z" fill="#C9B896"/>
+</svg>
