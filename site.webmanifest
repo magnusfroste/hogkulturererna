@@ -1,0 +1,29 @@
+{
+  "name": "Högkulturerna – de första högkulturerna och antikens arv, historia åk 7–9",
+  "short_name": "Högkulturerna",
+  "description": "Vilken högkultur byggde föremålet? Vad utmärker en högkultur? Vad lever kvar från antiken?",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F2E6",
+  "theme_color": "#F7F2E6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
