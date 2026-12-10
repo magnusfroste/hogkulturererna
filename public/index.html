@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="skolappar:kotten" content="top-left">
-<meta name="skolappar:version" content="2">
-<meta name="skolappar:updated" content="2026-12-08">
+<meta name="skolappar:version" content="3">
+<meta name="skolappar:updated" content="2026-12-10">
 <title>Högkulturerna – bygg världens första stadsfolk</title>
 <meta name="description" content="15 uppdrag om framväxten av högkulturer – Egypten, Mesopotamien, Indusdalen, Kina och Grekland – och antikens arv i vår tid. Historia åk 7–9.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -81,6 +81,8 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 #fragText { margin: 2px 0 8px; font-weight: 620; font-size: 17.5px; }
 #svarText { margin: 0; color: var(--sub); font-size: 15px; min-height: 22px; }
 #svarText.ratt { color: #2E7D32; font-weight: 700; }
+.nastarad { display: flex; margin: 10px 0 0; }
+.nastarad[hidden] { display: none; }
 .prickar { display: flex; gap: 7px; margin-top: 12px; }
 .prickar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rad); }
 .prickar i.nu { background: var(--blå); }
@@ -150,7 +152,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
       <p>Fakta är stamuppgifter om forntidens högkulturer och antiken, kontrollerade mot Nationalencyklopedins uppslagsord (Egypten, Mesopotamien, Mohenjo-daro, Qin Shihuangdi, olympiska spelen) och Skolverket, Lgr22. Frågor, ledtrådar och facit läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Röst: OmniVoice (k2-fsa, CC BY-NC). Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
       <p class="skolappar-lank"><a href="https://www.skolappar.org/app/hogkulturererna" target="_top">Mer om appen på Skolappar</a></p>
     </div>
-    <p class="version">Version 2 · uppdaterad 2026-12-08</p>
+    <p class="version">Version 3 · uppdaterad 2026-12-10</p>
   </div>
 </div>
 <div id="hud" hidden>
@@ -165,6 +167,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
     <div id="vapen" class="kort-v">
       <p id="fragText">–</p>
       <p id="svarText" aria-live="polite"></p>
+      <div class="nastarad" id="nastarad" hidden><button class="knapp" id="nasta">Nästa</button></div>
       <div id="prickar" class="prickar" aria-label="Fråga 1 av 5"></div>
     </div>
   </section>
