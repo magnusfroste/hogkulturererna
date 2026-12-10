@@ -119,6 +119,8 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
   #tra { grid-column: 1; grid-row: 2; }
   .svarrad { grid-column: 1; grid-row: 3; }
   .svar { font-size: 15px; }
+  /* Nästa under förklaringen: bilden får krympa och planen rulla, så att texten aldrig hamnar under svaren */
+  #spel { grid-template-rows: minmax(200px, 44vh) minmax(max-content, 1fr) max-content; overflow-y: auto; }
 }
 @media (min-width: 700px) and (max-height: 520px) {
   #nivaKnapp { padding: 4px 10px; font-size: 13px; }

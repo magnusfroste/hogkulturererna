@@ -640,8 +640,8 @@ function tryck(a, b) {
     tala(D.bra(u));
     skicka('round_done', Math.round(((S.niva * 5 + S.i + 1) / ANTAL) * 100));
     visaPrickar();
-    layout();
     visaNasta();
+    layout();
     return;
   }
   S.fel += 1;
@@ -662,8 +662,8 @@ function tryck(a, b) {
   const ratt = document.querySelector('.svar[data-k="' + u.svar + '"]');
   if (ratt) ratt.classList.add('pulse');
   visaPrickar();
-  layout();
   visaNasta();
+  layout();
 }
 
 /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
